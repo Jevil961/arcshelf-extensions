@@ -6,7 +6,7 @@ body:
     id: plugin
     attributes:
       label: 插件名称与版本
-      placeholder: 例如 包子漫画 1.0.5
+      placeholder: 例如 包子漫画 1.0.6
     validations:
       required: true
   - type: input

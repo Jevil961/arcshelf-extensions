@@ -2,7 +2,7 @@ plugins { id("com.android.application") }
 android {
     namespace = "com.arcshelf.extension.biquge"
     compileSdk = 36
-    defaultConfig { applicationId = namespace; minSdk = 24; targetSdk = 36; versionCode = 5; versionName = "1.0.4" }
+    defaultConfig { applicationId = namespace; minSdk = 24; targetSdk = 36; versionCode = 6; versionName = "1.0.5" }
     sourceSets["main"].java.srcDir("../shared")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17

@@ -101,11 +101,28 @@ $env:ANDROID_HOME = '你的 Android SDK 路径'
 
 宿主通过 `ContentResolver.openTypedAssetFileDescriptor` 调用 `content://插件包名.arcshelf.plugin/request`，MIME 为 `application/vnd.arcshelf.source+json`。Bundle 的 `request` 字段是不超过 16 KiB 的 JSON：`{api:1,request_id,source,method,args}`；SDK 立即返回带文件描述符的流，随后在工作线程写入 UTF-8 JSON `{ok:true,data:...}` 或 `{ok:false,error:...}`。返回值最多 8 MiB；目录正文不会占用 Binder 的 1 MiB 事务缓冲区。取消通过 Android `CancellationSignal` 传递。
 
-SDK 还保留服务端固定 Binder 协议 `com.arcshelf.plugin.ISourcePlugin.v1`：事务 1 为 execute(requestJson) → ParcelFileDescriptor，事务 2 为单向 cancel(request_id)。宿主当前使用 Provider 流式入口，避免依赖第三方系统的后台服务启动行为。两个入口共用解析器、宿主证书校验及容量限制。
+SDK 还保留服务端固定 Binder 协议 `com.arcshelf.plugin.ISourcePlugin.v1`：事务 1 为 execute(requestJson) → ParcelFileDescriptor，事务 2 为单向 cancel(request_id)。宿主当前使用 Provider 流式入口，避免依赖第三方系统的后台服务启动行为。两个入口共用解析器、可选的宿主访问策略及容量限制，取消操作按调用 UID 隔离。
 
 插件最多同时处理 4 个任务、排队 16 个任务。宿主在约 40 秒后取消超时任务并关闭管道，插件的空闲工作线程可在 20 秒后回收。HTTP 自身仍要设置连接/读取超时，检查线程中断并关闭连接。插件在自己的 UID 和进程中运行，不能访问宿主内部账号、离线书库或阅读记录。宿主只传搜索词与作品/章节编号，不传账号令牌。
 
-默认 SDK 只接受正式 ArcShelf 和体验版已发布证书。用自签名宿主做开发时，可在自己的**调试**插件中覆盖 `isTrustedHost(name, certSha256)` 接受该特定测试证书。不要在正式插件中放行任意调用方，也不要放行公共 debug 证书。
+## 宿主访问策略
+
+默认不限制调用宿主的包名或签名证书。任何实现 API 1 的应用均可调用插件，无需 ArcShelf 证书；此策略同时适用于调试和正式插件。默认策略不查询调用方的安装信息，第三方宿主无需被预先写入插件的 `<queries>`。
+
+如果插件作者需要限制调用方，可自行启用证书校验，并配置自己的允许列表：
+
+```java
+@Override protected boolean requiresHostCertificateVerification() { return true; }
+
+@Override protected boolean isTrustedHost(String packageName, String certificateSha256) {
+    return "org.example.reader".equals(packageName)
+        && "填写该宿主实际的64位小写SHA256证书指纹".equals(certificateSha256);
+}
+```
+
+启用校验后，需在插件 Manifest 的 `<queries>` 中声明允许的宿主包名，并在 Android 24、28 和最新版本测试。未实现 `isTrustedHost()` 的允许列表时默认全部拒绝。迁移旧的自定义 SDK 时，若要保留原有 `isTrustedHost()` 限制，也需显式开启 `requiresHostCertificateVerification()`。
+
+这项开关只决定哪些宿主可以调用插件接口。插件 APK 仍由作者长期持有的证书签名，安装和更新仍校验作者身份、包名、散列及仓库签名。
 
 ## 发布和管理
 

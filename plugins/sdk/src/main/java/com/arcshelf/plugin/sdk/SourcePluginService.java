@@ -14,7 +14,7 @@ import java.security.MessageDigest;
 import java.util.Map;
 import java.util.concurrent.*;
 
-/** Implement only executeRequest(). The SDK owns IPC, bounded work and caller verification. */
+/** Implement executeRequest(). The SDK owns IPC, bounded work and optional caller verification. */
 public abstract class SourcePluginService extends Service {
     private final ThreadPoolExecutor workers = new ThreadPoolExecutor(4, 4, 20, TimeUnit.SECONDS,
             new ArrayBlockingQueue<>(16), new ThreadPoolExecutor.AbortPolicy());
@@ -39,15 +39,21 @@ public abstract class SourcePluginService extends Service {
 
     protected abstract Object executeRequest(String source, String method, JSONObject args) throws Exception;
 
-    /** Override for a separately signed development host; never accept arbitrary callers in release. */
+    /**
+     * Caller certificate pinning is optional, including in release plugins. By default any app
+     * implementing API 1 can call this plugin without a package-name or signing-key restriction.
+     * Override to return true and implement isTrustedHost() to enable your own allowlist.
+     */
+    protected boolean requiresHostCertificateVerification() { return false; }
+
+    /** Called only when certificate verification is enabled; an empty allowlist denies access. */
     protected boolean isTrustedHost(String name, String certificateSha256) {
-        return (name.equals("com.arcshelf.preview") && certificateSha256.equals(
-                "803dee8a05f3eda91d948b87dca80b626ecc4d16f7358b84f6656a56fc6f2008")) ||
-                (name.equals("com.arcshelf.arcshelfapp") && certificateSha256.equals(
-                "b2a4b5437fc6df4bfaa76ed90e2a52378c5ca96532ca199872a4352b4c8f59a8"));
+        return false;
     }
 
     private void verifyHost(int uid) {
+        // Avoid PackageManager lookups in the open policy: custom hosts need not be visible.
+        if (!requiresHostCertificateVerification()) return;
         String[] names = getPackageManager().getPackagesForUid(uid);
         if (names != null) for (String name : names) try {
             PackageInfo info = getPackageManager().getPackageInfo(name, Build.VERSION.SDK_INT >= 28 ?
@@ -58,7 +64,7 @@ public abstract class SourcePluginService extends Service {
             StringBuilder hex = new StringBuilder(); for (byte b : digest) hex.append(String.format("%02x", b & 255));
             if (isTrustedHost(name, hex.toString())) return;
         } catch (Exception ignored) {}
-        throw new SecurityException("Untrusted ArcShelf host");
+        throw new SecurityException("Host rejected by plugin certificate policy");
     }
 
     private final PluginWire.Server binder = new PluginWire.Server() {

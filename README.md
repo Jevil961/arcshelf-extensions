@@ -33,8 +33,8 @@ b2f1a045ff3c2bd9776da57d9c5dffd67095e087099ae74bf775cdb78014e5e2
 
 | 插件 | 内容 | 能力 | 状态 |
 | --- | --- | --- | --- |
-| <img src="plugins/baozi/src/main/assets/arcshelf-plugin-icon.png" width="36" alt="包子漫画"> **包子漫画** | 漫画 | 搜索、发现、目录、图片章节 | 可选安装 · 1.0.5 |
-| <img src="plugins/kuwo/src/main/assets/arcshelf-plugin-icon.png" width="36" alt="酷我小说"> **酷我小说** | 小说 | 搜索、目录、文字章节 | 可选安装 · 1.0.1 |
+| <img src="plugins/baozi/src/main/assets/arcshelf-plugin-icon.png" width="36" alt="包子漫画"> **包子漫画** | 漫画 | 搜索、发现、目录、图片章节 | 可选安装 · 1.0.6 |
+| <img src="plugins/kuwo/src/main/assets/arcshelf-plugin-icon.png" width="36" alt="酷我小说"> **酷我小说** | 小说 | 搜索、目录、文字章节 | 可选安装 · 1.0.2 |
 | <img src="plugins/biquge/src/main/assets/arcshelf-plugin-icon.png" width="36" alt="HTML 小说示例"> **HTML 小说示例** | 小说 | HTML 解析、目录与正文分页参考 | 仅供开发 · 未上架 |
 
 已签名 APK 和校验信息在 [Releases](https://github.com/Jevil961/arcshelf-extensions/releases)。网页可访问不代表每个作品都能完整阅读；上游变化、网络、登录和付费限制仍会影响插件。发现问题时请[提交来源故障](https://github.com/Jevil961/arcshelf-extensions/issues/new?template=source-bug.yml)，不要上传账号或 Cookie。
@@ -54,6 +54,8 @@ b2f1a045ff3c2bd9776da57d9c5dffd67095e087099ae74bf775cdb78014e5e2
 ```
 
 从漫画 HTML、小说 JSON API 或 HTML 小说示例开始，实现 `search`、`discover`、`work`、`chapter` 四类接口。使用自己的包名、来源 ID、图标和作者证书；测试时可以从 APP 导入本地 APK。
+
+SDK 默认不限制宿主包名或证书，自签名和第三方兼容宿主也可接入。作者需要限定调用方时，可以自行开启[宿主证书允许列表](plugins/README.md#宿主访问策略)。插件 APK 和仓库索引的签名校验继续保留。
 
 - [开发入门](docs/development.md) — 工程结构、编译、签名和联调
 - [API 1 完整协议](plugins/README.md) — 数据格式、分页、IPC、取消与容量限制

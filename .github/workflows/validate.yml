@@ -50,8 +50,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
         with:
           cache-read-only: ${{ github.ref != format('refs/heads/{0}', github.event.repository.default_branch) }}
-      - name: Build SDK, debug and unsigned release examples; run Android lint
-        run: ./gradlew -p plugins :sdk:assembleRelease :baozi:assembleDebug :baozi:assembleRelease :kuwo:assembleRelease :biquge:assembleRelease lint --console=plain
+      - name: Test SDK caller policy, build examples and run Android lint
+        run: ./gradlew -p plugins :sdk:testDebugUnitTest :sdk:assembleRelease :baozi:assembleDebug :baozi:assembleRelease :kuwo:assembleRelease :biquge:assembleRelease lint --console=plain
       - name: Keep lint reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

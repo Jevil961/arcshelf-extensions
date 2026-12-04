@@ -9,7 +9,7 @@
 
 ```text
 gradlew / gradlew.bat      独立 Gradle Wrapper
-plugins/sdk               API 1 的宿主验证与流式 IPC
+plugins/sdk               API 1 的流式 IPC 与可选宿主验证
 plugins/shared            HTML 示例共用的网络与解析辅助
 plugins/baozi             漫画 HTML 示例
 plugins/kuwo              小说 JSON API 示例
@@ -25,7 +25,7 @@ index.*.json              按宿主包名签名的插件索引
 1. 按数据类型复制一个示例目录，加入 `plugins/settings.gradle.kts`。
 2. 修改模块名、Java 包、Gradle `namespace` 和 `applicationId`，不要沿用示例包名发布自己的项目。
 3. 修改 `arcshelf-plugin.json`：作者、名称、说明、来源 ID、HTTPS 域名和实际支持的能力。
-4. 保留 SDK Provider、激活 Activity、SOURCE_V1 服务 action 和已发布宿主证书检查。
+4. 保留 SDK Provider、激活 Activity 和 SOURCE_V1 服务 action。宿主证书限制由插件作者自行选择，默认不启用。
 5. 实现 `executeRequest(source, method, args)`，完整接口见 [API 1](../plugins/README.md)。
 6. 生成自己的图标。APK 内 PNG 限 32–256 像素、32 KiB、8 位、非交错单帧。
 7. 增加 `versionCode` 和 `versionName`，在 ArcShelf 导入你签名的 APK 测试。
@@ -39,7 +39,7 @@ python -m pip install -r requirements-tools.txt
 python -m unittest discover -s tests -v
 python scripts/check_project.py
 python scripts/plugin_repository_tool.py verify .
-./gradlew -p plugins :sdk:assembleRelease :baozi:assembleDebug :baozi:assembleRelease :kuwo:assembleRelease :biquge:assembleRelease lint --console=plain
+./gradlew -p plugins :sdk:testDebugUnitTest :sdk:assembleRelease :baozi:assembleDebug :baozi:assembleRelease :kuwo:assembleRelease :biquge:assembleRelease lint --console=plain
 ```
 
 Windows 将 `./gradlew` 换成 `./gradlew.bat`。`build/outputs` 中的未签名 APK 仅供开发，不是市场成品；公共 Android debug 证书也不能作为正式作者证书。
@@ -60,6 +60,8 @@ Linux/macOS 作者可以自行使用 Android Build Tools 的 `zipalign` 与 `apk
 
 在支持 API 1 的 ArcShelf 中打开「插件市场 → 已安装 → 导入本地 APK」，核对作者并由系统安装。通过本地导入测试不要求先公开上架。
 
-插件在自己的 UID 运行，宿主不传账户令牌或离线文件。默认 SDK 只接受已发布 ArcShelf 证书。只有使用自签名宿主开发时，才可在你自己的**调试插件**中允许那一个测试证书；正式插件不能放行任意调用方。
+插件在自己的 UID 运行，宿主不传账户令牌或离线文件。默认 SDK 不限制调用宿主的包名或证书；自签名宿主、第三方兼容宿主和正式 ArcShelf 均可按 API 1 调用，也不要求使用 ArcShelf 的签名材料。正式插件同样可以采用这个默认策略。
+
+作者需要限定调用方时，可覆盖 `requiresHostCertificateVerification()` 返回 `true`，并在 `isTrustedHost(name, certificateSha256)` 中填写自己的包名和证书允许列表。两者要配合使用：仅开启校验而未提供允许列表时，所有调用方都会被拒绝。受 Android 包可见性限制，启用此策略后应在 Manifest 的 `<queries>` 中声明允许的宿主包名，并测试最低及最新 Android 版本。完整示例见 [API 1 的宿主访问策略](../plugins/README.md#宿主访问策略)。
 
 至少验证搜索、完整目录、第一／中间／末章、漫画图片顺序、小说长章与分页、网络失败、取消和重试。静态构建成功不能替代手机实测。完成后按[贡献指南](../CONTRIBUTING.md)提交 PR。
