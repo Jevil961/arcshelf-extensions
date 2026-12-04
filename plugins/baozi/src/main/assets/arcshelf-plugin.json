@@ -1,0 +1,38 @@
+{
+  "api_version": 1,
+  "package_name": "com.arcshelf.extension.baozi",
+  "name": "包子漫画",
+  "author": "ArcShelf",
+  "description": "独立 APK 漫画插件。支持搜索、分页发现、完整目录和漫画阅读。",
+  "service": "com.arcshelf.extension.baozi.BaoziService",
+  "min_host_build": 66,
+  "sources": [
+    {
+      "id": "baozi",
+      "name": "包子漫画 · APK",
+      "content_type": "comic",
+      "base_url": "https://appcn.baozimh.com",
+      "referer": "https://appcn.baozimh.com/",
+      "allowed_hosts": [
+        "baozimh.com",
+        "baozicdn.com",
+        "bzcdn.net",
+        "bzmgcn.com",
+        "dzmanga.com",
+        "doubaocdn.com"
+      ],
+      "capabilities": [
+        "search",
+        "discover",
+        "work",
+        "chapter"
+      ],
+      "discover_views": [
+        "updates",
+        "popular",
+        "all"
+      ]
+    }
+  ],
+  "icon": "assets/arcshelf-plugin-icon.png"
+}

@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:icon="@drawable/plugin_icon" android:label="ArcShelf · 包子漫画插件" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <provider android:name="com.arcshelf.plugin.sdk.SourcePluginProvider" android:authorities="${applicationId}.arcshelf.plugin" android:exported="true" />
+        <activity android:name="com.arcshelf.plugin.sdk.PluginEntryActivity" android:exported="true" android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter><action android:name="com.arcshelf.plugin.ACTIVATE_V1" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+        </activity>
+        <service android:name=".BaoziService" android:exported="true">
+            <intent-filter><action android:name="com.arcshelf.plugin.SOURCE_V1" /></intent-filter>
+        </service>
+    </application>
+    <queries><package android:name="com.arcshelf.preview" /><package android:name="com.arcshelf.arcshelfapp" /></queries>
+</manifest>

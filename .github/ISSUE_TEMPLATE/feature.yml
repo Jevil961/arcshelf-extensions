@@ -1,0 +1,16 @@
+name: 功能建议
+description: 改进 SDK、仓库或开发流程
+title: "[建议] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 希望解决什么问题
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议的行为与使用场景
+    validations:
+      required: true

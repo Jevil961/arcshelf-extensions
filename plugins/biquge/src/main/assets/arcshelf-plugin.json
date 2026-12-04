@@ -1,0 +1,32 @@
+{
+  "api_version": 1,
+  "package_name": "com.arcshelf.extension.biquge",
+  "name": "笔趣阁 Top",
+  "author": "ArcShelf",
+  "description": "独立 APK 小说插件。正文和目录自动读取全部分页，失败时不会返回残缺章节。",
+  "service": "com.arcshelf.extension.biquge.BiqugeService",
+  "min_host_build": 66,
+  "sources": [
+    {
+      "id": "biqugetop",
+      "name": "笔趣阁 Top · APK",
+      "content_type": "novel",
+      "base_url": "https://www.xbqg09.com",
+      "referer": "https://www.xbqg09.com/",
+      "allowed_hosts": [
+        "xbqg09.com"
+      ],
+      "capabilities": [
+        "search",
+        "discover",
+        "work",
+        "chapter"
+      ],
+      "discover_views": [
+        "updates",
+        "popular"
+      ]
+    }
+  ],
+  "icon": "assets/arcshelf-plugin-icon.png"
+}

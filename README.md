@@ -1,0 +1,75 @@
+<p align="center"><img src="docs/assets/banner.svg" alt="ArcShelf Extensions — 让喜欢的故事，有更多入口" width="860"></p>
+
+<p align="center">
+  <a href="https://github.com/Jevil961/arcshelf-extensions/actions/workflows/validate.yml"><img src="https://github.com/Jevil961/arcshelf-extensions/actions/workflows/validate.yml/badge.svg" alt="仓库检查"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6d67d8" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/ArcShelf-API%201-698cda" alt="ArcShelf API 1">
+  <img src="https://img.shields.io/badge/Android-7.0%2B-488e80" alt="Android 7.0 及以上">
+</p>
+
+ArcShelf 的漫画与小说插件仓库，也是开发者 SDK。每个来源都是独立 APK，可以按需安装、更新、停用和卸载。
+
+APP 从本地阅读开始，不预装在线来源。喜欢哪个来源，由你自己选择。
+
+## 添加到 ArcShelf
+
+在支持仓库功能的 ArcShelf **2.7.0+72 或更新版本**中，进入 **插件市场 → 仓库 → 添加**，填写：
+
+```text
+Jevil961/arcshelf-extensions
+```
+
+也可以粘贴完整的[仓库地址](https://raw.githubusercontent.com/Jevil961/arcshelf-extensions/main/repository.json)。确认发布者后，回到插件市场，选择需要的插件并由 Android 系统完成安装。首次添加时请核对公钥 SHA-256：
+
+```text
+b2f1a045ff3c2bd9776da57d9c5dffd67095e087099ae74bf775cdb78014e5e2
+```
+
+移除仓库、停用或卸载插件，会停止相关在线访问，已下载图书和阅读记录会保留。[使用说明与常见问题 →](docs/usage.md)
+
+> 本仓库发布插件和 SDK，宿主 APP 通过独立渠道提供。旧版 APP 没有仓库入口时，需要先安装支持此功能的版本。ArcShelf 自有 API 1 与 Mihon 接口不同，不能直接安装 Mihon 扩展后在 ArcShelf 使用。
+
+## 首批插件
+
+| 插件 | 内容 | 能力 | 状态 |
+| --- | --- | --- | --- |
+| <img src="plugins/baozi/src/main/assets/arcshelf-plugin-icon.png" width="36" alt="包子漫画"> **包子漫画** | 漫画 | 搜索、发现、目录、图片章节 | 可选安装 · 1.0.5 |
+| <img src="plugins/kuwo/src/main/assets/arcshelf-plugin-icon.png" width="36" alt="酷我小说"> **酷我小说** | 小说 | 搜索、目录、文字章节 | 可选安装 · 1.0.1 |
+| <img src="plugins/biquge/src/main/assets/arcshelf-plugin-icon.png" width="36" alt="HTML 小说示例"> **HTML 小说示例** | 小说 | HTML 解析、目录与正文分页参考 | 仅供开发 · 未上架 |
+
+已签名 APK 和校验信息在 [Releases](https://github.com/Jevil961/arcshelf-extensions/releases)。网页可访问不代表每个作品都能完整阅读；上游变化、网络、登录和付费限制仍会影响插件。发现问题时请[提交来源故障](https://github.com/Jevil961/arcshelf-extensions/issues/new?template=source-bug.yml)，不要上传账号或 Cookie。
+
+## 开发一个插件
+
+准备 **JDK 21、Android SDK 36 / Build Tools 36.0.0**。无需 Flutter、Python 引擎或 ArcShelf 后台。
+
+```bash
+# Linux / macOS：编译 SDK 和示例，输出未签名的开发产物
+./gradlew -p plugins :sdk:assembleRelease :baozi:assembleRelease :kuwo:assembleRelease
+```
+
+```powershell
+# Windows / PowerShell 7：构建并使用你自己的插件证书签名
+./scripts/build_source_plugins.ps1 -Modules baozi,kuwo
+```
+
+从漫画 HTML、小说 JSON API 或 HTML 小说示例开始，实现 `search`、`discover`、`work`、`chapter` 四类接口。使用自己的包名、来源 ID、图标和作者证书；测试时可以从 APP 导入本地 APK。
+
+- [开发入门](docs/development.md) — 工程结构、编译、签名和联调
+- [API 1 完整协议](plugins/README.md) — 数据格式、分页、IPC、取消与容量限制
+- [仓库格式](docs/repository-format.md) — 描述文件、签名索引与首次信任
+- [贡献指南](CONTRIBUTING.md) — 新来源、修复与提交要求
+
+## 提交与审核
+
+Fork → 编写或修复插件 → 提交 PR → 自动检查 → **维护者审核与实测** → 作者签名 APK → GitHub Release → 发布者签名索引 → 用户主动安装。
+
+你可以通过 PR 提交新来源，或通过 Issue 建议来源。仓库由 **[@Jevil961](https://github.com/Jevil961)** 审核。CI 通过只代表工程和元数据通过检查，不代表来源完整、合法或可用；合并代码也不会自动上架 APK。
+
+签名密钥不放在 PR 工作流中。Android 作者证书、仓库发布者密钥、宿主更新密钥各自独立。[维护者发布手册 →](docs/publishing.md)
+
+## 项目边界
+
+本仓库公开插件 SDK、示例源码和仓库工具，不包含宿主私有源码、账号后台、服务器数据或签名私钥。GitHub 托管源码、签名索引与 Release APK；章节和图片仍由手机上的插件向来源网站请求。
+
+原创代码采用 [MIT License](LICENSE)。第三方图书、图片、商标及服务不随此许可证授权。插件不得绕过付费、登录、验证码或访问控制。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。

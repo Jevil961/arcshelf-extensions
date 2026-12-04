@@ -1,0 +1,30 @@
+{
+  "api_version": 1,
+  "package_name": "com.arcshelf.extension.kuwo",
+  "name": "酷我小说",
+  "author": "ArcShelf",
+  "description": "独立 APK 小说插件。关键词搜索、封面、完整目录与正文均在手机获取，使用 HTTPS。此源未提供发现接口，请通过搜索找书。",
+  "service": "com.arcshelf.extension.kuwo.KuwoService",
+  "min_host_build": 66,
+  "sources": [
+    {
+      "id": "kuwo",
+      "name": "酷我小说 · APK",
+      "content_type": "novel",
+      "base_url": "https://appi.kuwo.cn",
+      "referer": "https://appi.kuwo.cn/",
+      "allowed_hosts": [
+        "appi.kuwo.cn",
+        "yuewen.com",
+        "kuwo.cn"
+      ],
+      "capabilities": [
+        "search",
+        "work",
+        "chapter"
+      ],
+      "discover_views": []
+    }
+  ],
+  "icon": "assets/arcshelf-plugin-icon.png"
+}

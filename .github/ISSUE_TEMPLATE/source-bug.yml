@@ -1,0 +1,43 @@
+name: 来源故障
+description: 搜索、封面、目录、章节缺失或加载问题
+title: "[来源故障] "
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: 插件名称与版本
+      placeholder: 例如 包子漫画 1.0.5
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: ArcShelf 版本与 Android 版本
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤与预期结果
+      description: 写明公开作品名／ID、章节编号、操作步骤和出现时间；不要提供账号、Cookie 或个人阅读记录
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际表现
+      description: 若内容不全，请说明缺页、截断、目录少章或重复的具体表现
+    validations:
+      required: true
+  - type: textarea
+    id: network
+    attributes:
+      label: 网络与已知限制
+      description: 可描述 Wi-Fi／移动网络、源站浏览器是否正常；不要填写公网 IP、精确位置或代理凭据
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已隐藏账号、Cookie、令牌、个人图书和阅读历史
+          required: true

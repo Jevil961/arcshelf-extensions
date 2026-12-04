@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题
+    url: https://github.com/Jevil961/arcshelf-extensions/security/policy
+    about: 越权、密钥与签名问题请先阅读私下报告说明
