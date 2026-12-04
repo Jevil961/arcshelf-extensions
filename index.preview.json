@@ -1,18 +1,18 @@
 {
   "repository_version": 1,
-  "sequence": 1796348978,
+  "sequence": 1796351556,
   "host_package": "com.arcshelf.preview",
-  "issued_at": 1796348948,
-  "expires_at": 1804038578,
+  "issued_at": 1796351526,
+  "expires_at": 1804041156,
   "plugins": [
     {
       "package_name": "com.arcshelf.extension.baozi",
-      "version_code": 6,
-      "version_name": "1.0.5",
+      "version_code": 7,
+      "version_name": "1.0.6",
       "signer_sha256": "73b8c12df2e702ee5a02b11b723f022efe332056d3947a9e669425a390ac1730",
-      "apk_sha256": "6912f2584aa4a3f0576f48731c23bda0f53c8b633c6d791c45290072fb26265c",
+      "apk_sha256": "8b6cbb5165a026eeab45b6a7861f11258684ba4c8a3e6060d688e3d4011aaf51",
       "apk_size": 234337,
-      "download_url": "https://github.com/Jevil961/arcshelf-extensions/releases/download/starter-20261204/ArcShelf-Plugin-baozi-1.0.5+6.apk",
+      "download_url": "https://github.com/Jevil961/arcshelf-extensions/releases/download/sdk-open-host-20261204/ArcShelf-Plugin-baozi-1.0.6+7.apk",
       "status": "ready",
       "descriptor": {
         "api_version": 1,
@@ -57,12 +57,12 @@
     },
     {
       "package_name": "com.arcshelf.extension.kuwo",
-      "version_code": 2,
-      "version_name": "1.0.1",
+      "version_code": 3,
+      "version_name": "1.0.2",
       "signer_sha256": "73b8c12df2e702ee5a02b11b723f022efe332056d3947a9e669425a390ac1730",
-      "apk_sha256": "25dd9f1417fa390c2da9a8cdeebc70acbe14281370310841f7c229536e12972a",
+      "apk_sha256": "1a33204eb1515549191748b52a0d84b7821f793a514e10bcce7d3577055de25f",
       "apk_size": 37661,
-      "download_url": "https://github.com/Jevil961/arcshelf-extensions/releases/download/starter-20261204/ArcShelf-Plugin-kuwo-1.0.1+2.apk",
+      "download_url": "https://github.com/Jevil961/arcshelf-extensions/releases/download/sdk-open-host-20261204/ArcShelf-Plugin-kuwo-1.0.2+3.apk",
       "status": "ready",
       "descriptor": {
         "api_version": 1,
@@ -100,5 +100,5 @@
   ],
   "signature_alg": "ed25519",
   "key_id": "arcshelf-community-2026",
-  "signature": "ygwfe5w61O3cFuDrBfRGQRgJTYJRklGAZfgRVkIt8KEICuBoLmRPXLLJ3QJ2DUeBevzthUcFKLdKktDE38L+BA=="
+  "signature": "/OvRKbmNIDFh+a3KnASg/Cyd1Zo8WBUZR/7fZ04vDO5U/JZ4xu11SvCllVpWTxaW1SOTqMbRjrjWPGWojgLjDg=="
 }
