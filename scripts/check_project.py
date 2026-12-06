@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 
 from plugin_repository_tool import load_json, verify_repository
 from repository_validation import validate_descriptor
+from market_manifest_tool import validate_market_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID = "{http://schemas.android.com/apk/res/android}"
@@ -121,6 +122,7 @@ def main() -> None:
     files = project_files()
     for path in files:
         check_file(path)
+    validate_market_manifest(load_json(ROOT / 'arcshelf-plugin.json'), 'Jevil961/arcshelf-extensions')
     wrapper = (ROOT / "gradle/wrapper/gradle-wrapper.properties").read_text("utf-8")
     if not re.search(r"(?m)^distributionSha256Sum=[0-9a-f]{64}$", wrapper):
         raise ValueError("Gradle distribution checksum missing")

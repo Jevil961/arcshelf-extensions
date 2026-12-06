@@ -1,0 +1,12 @@
+{
+  "market_version": 1,
+  "plugins": [{
+    "id": "my-plugin", "kind": "apk", "name": "我的阅读插件",
+    "summary": "用一句话介绍插件的用途", "description": "介绍功能、使用方法、已知限制和内容来源声明",
+    "author": "你的作者名", "license": "填写你的许可证",
+    "version_name": "1.0.0", "version_code": 1, "min_host_build": 81,
+    "content_types": ["comic"], "screenshots": [],
+    "package_name": "com.example.reading",
+    "repository_url": "https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPO/main/repository.json"
+  }]
+}
