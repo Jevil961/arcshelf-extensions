@@ -1,9 +1,9 @@
 {
   "repository_version": 1,
-  "sequence": 1796351556,
+  "sequence": 1796554660,
   "host_package": "com.arcshelf.arcshelfapp",
-  "issued_at": 1796351526,
-  "expires_at": 1804041156,
+  "issued_at": 1796554630,
+  "expires_at": 1804244260,
   "plugins": [
     {
       "package_name": "com.arcshelf.extension.baozi",
@@ -100,5 +100,5 @@
   ],
   "signature_alg": "ed25519",
   "key_id": "arcshelf-community-2026",
-  "signature": "dTlZSEMqwqqklWLLqjgtG0mpW/QwTD4+GAkOKG7WkY1scvCfBycMgYc+izRWEzEy3EvPLeCFg29n5iotYSVRDA=="
+  "signature": "QI4N60Z9HGkqSfMacq59lKN8bEdibJNS2JMx27uUw24zovPXkaYMKzJ5C2VN4kTJjDcPiHVcJ6QAKjmkEbgJBA=="
 }

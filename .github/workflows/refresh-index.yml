@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name 'ArcShelf repository automation'
           git config user.email 'arcshelf-repository@users.noreply.github.com'
-          git add index.preview.json index.production.json repository.json
+          git add index.preview.json index.production.json index.community.json index.community-debug.json repository.json repository.community.json
           git commit -m 'Refresh signed plugin repository index'
           gh auth setup-git
           git push origin HEAD:main

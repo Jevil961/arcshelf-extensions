@@ -67,14 +67,40 @@ class RepositoryTests(unittest.TestCase):
         return argparse.Namespace(directory=str(self.root), apk=str(path), proof=str(proof),
                                   download_url=f"https://example.com/releases/{path.name}")
 
-    def test_signed_unicode_roundtrip_both_hosts_and_monotonic_sequence(self):
-        self.assertEqual(self.signed()["indexes"], 2)
+    def test_signed_unicode_roundtrip_all_hosts_and_monotonic_sequence(self):
+        self.assertEqual(self.signed()["indexes"], 4)
         self.assertEqual(repository.verify_repository(self.root)["packages"], [])
         with self.assertRaisesRegex(ValueError, "must increase"):
             self.signed()
         self.args.sequence = None
         self.signed()
         self.assertGreater(repository.load_json(self.root / "index.preview.json")["sequence"], 1)
+
+    def test_community_sidecar_preserves_legacy_descriptor_and_binds_each_host(self):
+        original = repository.load_json(self.root / "repository.json")
+        legacy = {host: url for host, url in original["indexes"].items() if host in repository.HOSTS[:2]}
+        community = {host: url for host, url in original["indexes"].items() if host in repository.HOSTS[2:]}
+        self.write("repository.json", {**original, "indexes": legacy})
+        self.write("repository.community.json", {**original, "indexes": community})
+        self.assertEqual(self.signed()["indexes"], 4)
+        self.assertEqual(repository.load_json(self.root / "repository.json")["indexes"], legacy)
+        sidecar = repository.load_json(self.root / "repository.community.json")
+        self.assertEqual(sidecar["indexes"], community)
+        for host, filename in repository.INDEX_FILES.items():
+            index = repository.load_json(self.root / filename)
+            self.assertEqual(index["host_package"], host)
+            repository.validate_index(index, host, repository.repository_descriptor(self.root))
+        swapped = repository.load_json(self.root / "index.community-debug.json")
+        self.write("index.community.json", swapped)
+        with self.assertRaises(ValueError):
+            repository.verify_repository(self.root)
+
+    def test_sidecar_cannot_replace_publisher_or_shadow_a_host(self):
+        original = repository.load_json(self.root / "repository.json")
+        for sidecar in ({**original, "key_id": "other"}, original):
+            with self.subTest(sidecar=sidecar), self.assertRaises(ValueError):
+                self.write("repository.community.json", sidecar)
+                self.signed()
 
     def test_payload_tampering_and_cross_host_substitution_fail(self):
         self.signed()

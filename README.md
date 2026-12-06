@@ -13,13 +13,13 @@ APP 从本地阅读开始，不预装在线来源。喜欢哪个来源，由你�
 
 ## 添加到 ArcShelf
 
-在支持仓库功能的 ArcShelf **2.7.0+72 或更新版本**中，进入 **插件市场 → 仓库 → 添加**，填写：
+在 [ArcShelf 社区版](https://github.com/Jevil961/arcshelf-community/releases/latest) 中进入 **插件 → 插件仓库**，点击 **添加 ArcShelf 仓库**，核对发布者并确认。支持仓库功能的旧版 ArcShelf 也可以手动添加：
 
 ```text
 Jevil961/arcshelf-extensions
 ```
 
-也可以粘贴完整的[仓库地址](https://raw.githubusercontent.com/Jevil961/arcshelf-extensions/main/repository.json)。确认发布者后，回到插件市场，选择需要的插件并由 Android 系统完成安装。首次添加时请核对公钥 SHA-256：
+也可以粘贴完整地址：社区版使用 [repository.community.json](https://raw.githubusercontent.com/Jevil961/arcshelf-extensions/main/repository.community.json)，旧宿主使用 [repository.json](https://raw.githubusercontent.com/Jevil961/arcshelf-extensions/main/repository.json)。较早的社区版若无法通过简写添加，请直接使用社区版地址。确认发布者后，回到 APK 扩展，选择需要的插件并由 Android 系统完成安装。首次添加时请核对公钥 SHA-256：
 
 ```text
 b2f1a045ff3c2bd9776da57d9c5dffd67095e087099ae74bf775cdb78014e5e2
@@ -56,6 +56,8 @@ b2f1a045ff3c2bd9776da57d9c5dffd67095e087099ae74bf775cdb78014e5e2
 从漫画 HTML、小说 JSON API 或 HTML 小说示例开始，实现 `search`、`discover`、`work`、`chapter` 四类接口。使用自己的包名、来源 ID、图标和作者证书；测试时可以从 APP 导入本地 APK。
 
 SDK 默认不限制宿主包名或证书，自签名和第三方兼容宿主也可接入。作者需要限定调用方时，可以自行开启[宿主证书允许列表](plugins/README.md#宿主访问策略)。插件 APK 和仓库索引的签名校验继续保留。
+
+插件作者可用自己的证书、MT 或 `apksigner` 签名，不需要官方 ArcShelf 证书。客户端不要求同时具备 v1/v2/v3，实际安装遵循目标 Android 系统的验证要求；发布到本仓库的插件另需通过 Android 7.0 及以上各 API 范围的兼容检查。后续升级须保留同一作者证书。
 
 - [开发入门](docs/development.md) — 工程结构、编译、签名和联调
 - [API 1 完整协议](plugins/README.md) — 数据格式、分页、IPC、取消与容量限制

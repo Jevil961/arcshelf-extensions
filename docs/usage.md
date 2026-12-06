@@ -4,17 +4,19 @@
 
 ArcShelf 首次安装没有在线来源，也不自动订阅本仓库。不添加插件时，可以导入本地图书并保存阅读位置。文件与文件夹支持范围以所安装的宿主版本为准；插件只负责在线来源，不负责管理本地文件。
 
-仓库功能需要 **ArcShelf 2.7.0+72 或更新版本**。本仓库不会把宿主 APP、漫画或小说正文打包到插件里。
+可使用 [ArcShelf 社区版](https://github.com/Jevil961/arcshelf-community/releases/latest)，或支持仓库功能的旧版 ArcShelf。本仓库不会把宿主 APP、漫画或小说正文打包到插件里。
 
 ## 添加仓库并安装
 
-1. 在「本地」页右上角点「插件与仓库」，或从设置的「漫画与小说插件」进入市场，再打开 **仓库 → 添加**。
-2. 输入 `Jevil961/arcshelf-extensions`，或 `https://raw.githubusercontent.com/Jevil961/arcshelf-extensions/main/repository.json`。
+1. 社区版进入 **插件 → 插件仓库**，点击 **添加 ArcShelf 仓库**。旧宿主进入插件市场的仓库管理页。
+2. 也可手动输入 `Jevil961/arcshelf-extensions`。较早社区版请直接填 `https://raw.githubusercontent.com/Jevil961/arcshelf-extensions/main/repository.community.json`；旧宿主继续使用 `repository.json`。
 3. 对照[首页](../README.md)核对发布者公钥指纹，选择信任并添加。
 4. 返回插件市场，选择插件，检查来源类型、作者、域名与版本。
 5. 下载完成后由 Android 系统安装。系统安装和升级都需要你确认。
 
 也可以从本仓库 Release 下载**签名插件 APK**，在市场的「已安装」中导入本地 APK 并确认作者。不要安装 CI 生成的未签名开发包。插件与宿主具有不同包名，不会覆盖主 APP。
+
+插件作者可以自行签名，包括用 MT 等工具签名，无需官方证书。是否可安装由 Android 验证，更新时须保持同一作者证书。本地重签后的 APK 不再匹配仓库原先发布的证书与散列，请按自有插件导入，不要视为原作者升级包。
 
 ## 使用与管理
 

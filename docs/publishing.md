@@ -14,6 +14,8 @@
 
 Windows 作者可用 `scripts/build_source_plugins.ps1` 生成成品及 `.apk.json` 校验记录。其他平台作者自行用 `zipalign` / `apksigner`，同样提供校验记录。
 
+作者也可使用 MT 等工具自行签名，不需要官方证书。客户端本地导入遵循 Android 安装验证，不要求同时启用 v1/v2/v3；本仓库面向 Android 7.0 及以上分发，审核时须验证以下三个 API 范围均可安装。签名格式与作者身份是两件事，后续升级仍须保持作者证书。
+
 ```bash
 apksigner verify --verbose --print-certs --min-sdk-version 24 --max-sdk-version 27 MyPlugin.apk
 apksigner verify --verbose --print-certs --min-sdk-version 28 --max-sdk-version 32 MyPlugin.apk
@@ -28,7 +30,7 @@ apksigner verify --verbose --print-certs --min-sdk-version 33 --max-sdk-version 
 python scripts/plugin_repository_tool.py stage . --apk plugin-releases/MyPlugin.apk --proof plugin-releases/MyPlugin.apk.json --download-url https://github.com/Jevil961/arcshelf-extensions/releases/download/TAG/MyPlugin.apk
 ```
 
-该命令将固定文件复制到 git 忽略的 `release-assets/`，更新两份宿主索引的待签名条目，并拒绝作者证书变化或版本倒退。
+该命令将固定文件复制到 git 忽略的 `release-assets/`，更新各宿主索引的待签名条目，并拒绝作者证书变化或版本倒退。
 
 ## 签名索引
 
@@ -47,7 +49,7 @@ python scripts/plugin_repository_tool.py verify . --require-assets
 
 1. 把 APK、SHA-256 清单和校验记录作为 draft Release 附件上传；不要将 APK 提交到源码树。
 2. 检查上传附件的完整字节及散列，核对对应的源代码提交，再发布 Release。
-3. 提交并推送新的 `repository.json` 与两份已签名索引。发布时短暂的「Release 已存在、索引尚未更新」窗口不会自动安装插件。
+3. 提交并推送 `repository.json`、`repository.community.json` 与四份已签名索引。旧描述保留旧宿主列表，社区版使用独立描述。发布时短暂的「Release 已存在、索引尚未更新」窗口不会自动安装插件。
 4. 通过匿名 HTTPS 完整下载 `repository.json`、索引及每个新 APK，重新检查签名、大小、SHA-256 和 Android 三个 API 范围的证书。只查 HEAD 或 API 返回大小不够。
 5. 用实际 ArcShelf 添加／刷新仓库，确认插件显示、安装、停用、更新和离线保留正常后，再对外宣布可用。
 

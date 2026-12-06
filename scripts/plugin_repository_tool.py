@@ -25,11 +25,32 @@ from cryptography.hazmat.primitives.serialization import Encoding, NoEncryption,
 
 CONTEXT = b"ARCSHELF-APK-REPOSITORY-V1\0"
 FIELDS = ("repository_version", "sequence", "host_package", "issued_at", "expires_at", "plugins")
-HOSTS = ("com.arcshelf.preview", "com.arcshelf.arcshelfapp")
+HOSTS = ("com.arcshelf.preview", "com.arcshelf.arcshelfapp",
+         "com.arcshelf.community", "com.arcshelf.community.debug")
 MAX_JSON_BYTES = 2 * 1024 * 1024
 MAX_APK_BYTES = 32 * 1024 * 1024
 DIGEST = re.compile(r"[0-9a-f]{64}")
-INDEX_FILES = {host: f"index.{'preview' if host.endswith('preview') else 'production'}.json" for host in HOSTS}
+INDEX_FILES = {"com.arcshelf.preview": "index.preview.json",
+               "com.arcshelf.arcshelfapp": "index.production.json",
+               "com.arcshelf.community": "index.community.json",
+               "com.arcshelf.community.debug": "index.community-debug.json"}
+
+
+def repository_descriptor(directory: Path, *, require_key: bool = True) -> dict:
+    """Combine publisher-equivalent descriptors without changing legacy URLs."""
+    descriptor = load_json(directory / "repository.json")
+    validate_repository_descriptor(descriptor, require_key=require_key)
+    merged = {**descriptor, "indexes": dict(descriptor["indexes"])}
+    community = directory / "repository.community.json"
+    if community.exists():
+        extra = load_json(community)
+        validate_repository_descriptor(extra, require_key=require_key)
+        if any(extra.get(key) != descriptor.get(key) for key in ("key_id", "public_key")):
+            raise ValueError("Repository descriptors must use the same publisher")
+        if set(extra["indexes"]) & set(merged["indexes"]):
+            raise ValueError("Duplicate host across repository descriptors")
+        merged["indexes"].update(extra["indexes"])
+    return merged
 
 
 def _unique_pairs(pairs: list) -> dict:
@@ -143,8 +164,7 @@ def signing_bytes(index: dict) -> bytes:
 
 
 def verify_repository(directory: Path, *, require_assets: bool = False) -> dict:
-    descriptor = load_json(directory / "repository.json")
-    validate_repository_descriptor(descriptor)
+    descriptor = repository_descriptor(directory)
     entries = []
     expires = []
     for host, url in descriptor["indexes"].items():
@@ -228,9 +248,7 @@ def sign_repository(args: argparse.Namespace) -> dict:
     directory = Path(args.directory).resolve()
     key = _private_key(args)
     public = base64.b64encode(key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)).decode("ascii")
-    descriptor_path = directory / "repository.json"
-    descriptor = load_json(descriptor_path)
-    validate_repository_descriptor(descriptor, require_key=False)
+    descriptor = repository_descriptor(directory, require_key=False)
     existing = descriptor.get("public_key")
     if existing and existing != public:
         raise ValueError("Publisher key changed; do not rotate without a client trust migration")
@@ -238,7 +256,7 @@ def sign_repository(args: argparse.Namespace) -> dict:
     now = int(time.time())
     old_indexes = {host: load_json(directory / INDEX_FILES[host]) for host in descriptor["indexes"]}
     sequence = args.sequence if args.sequence is not None else max(now, max(v.get("sequence", 0) for v in old_indexes.values()) + 1)
-    # Preflight both indexes before writing either file.
+    # Preflight all host indexes before writing any file.
     results = []
     for host in descriptor["indexes"]:
         path = directory / INDEX_FILES[host]
@@ -255,7 +273,12 @@ def sign_repository(args: argparse.Namespace) -> dict:
         results.append((path, index))
     for path, index in results:
         path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", "utf-8")
-    descriptor_path.write_text(json.dumps(descriptor, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    for filename in ("repository.json", "repository.community.json"):
+        descriptor_path = directory / filename
+        if descriptor_path.exists():
+            document = load_json(descriptor_path)
+            document["public_key"] = public
+            descriptor_path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", "utf-8")
     return verify_repository(directory)
 
 
@@ -297,7 +320,7 @@ def stage_apk(args: argparse.Namespace) -> dict:
     filename = artifact_name(args.download_url)
     if apk.name != filename:
         raise ValueError("Download attachment name must match the APK filename")
-    descriptor = load_json(directory / "repository.json")
+    descriptor = repository_descriptor(directory)
     pending = []
     for host in descriptor["indexes"]:
         path = directory / INDEX_FILES[host]
@@ -317,13 +340,13 @@ def stage_apk(args: argparse.Namespace) -> dict:
             shutil.copyfileobj(source, output)
     for path, index in pending:
         path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", "utf-8")
-    return {"package": entry["package_name"], "version_code": entry["version_code"], "status": "staged; sign both indexes before publishing"}
+    return {"package": entry["package_name"], "version_code": entry["version_code"], "status": "staged; sign all indexes before publishing"}
 
 
 def set_status(args: argparse.Namespace) -> dict:
     directory = Path(args.directory).resolve()
     verify_repository(directory)
-    descriptor = load_json(directory / "repository.json")
+    descriptor = repository_descriptor(directory)
     pending = []
     for host in descriptor["indexes"]:
         path = directory / INDEX_FILES[host]
@@ -335,7 +358,7 @@ def set_status(args: argparse.Namespace) -> dict:
         pending.append((path, index))
     for path, index in pending:
         path.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", "utf-8")
-    return {"package": args.package, "status": "staged; sign both indexes before publishing"}
+    return {"package": args.package, "status": "staged; sign all indexes before publishing"}
 
 
 def main() -> None:

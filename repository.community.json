@@ -1,0 +1,11 @@
+{
+  "repository_version": 1,
+  "name": "ArcShelf Extensions",
+  "homepage": "https://github.com/Jevil961/arcshelf-extensions",
+  "key_id": "arcshelf-community-2026",
+  "public_key": "T94yLopZOSYdwcUjrrhdUhKRkxoISV60lFf7/Hl9Kn0=",
+  "indexes": {
+    "com.arcshelf.community": "https://raw.githubusercontent.com/Jevil961/arcshelf-extensions/main/index.community.json",
+    "com.arcshelf.community.debug": "https://raw.githubusercontent.com/Jevil961/arcshelf-extensions/main/index.community-debug.json"
+  }
+}

@@ -10,8 +10,14 @@ ArcShelf API 1 使用静态 HTTPS 文件分发插件元数据，APK 作为 GitHu
 | --- | --- |
 | `com.arcshelf.preview` | `index.preview.json` |
 | `com.arcshelf.arcshelfapp` | `index.production.json` |
+| `com.arcshelf.community` | `index.community.json` |
+| `com.arcshelf.community.debug` | `index.community-debug.json` |
+
+为兼容旧客户端，`repository.json` 仍只声明旧宿主的两项索引；`repository.community.json` 声明社区正式版与调试版索引。两份描述使用同一发布者公钥和 `key_id`，索引分别绑定自己的宿主。工具签署、校验、暂存和撤销时处理全部宿主，不能拿另一宿主的索引替用。
 
 APP 会把 `owner/repository` 展开为 `https://raw.githubusercontent.com/owner/repository/main/repository.json`，也接受自托管 HTTPS 描述地址。首次添加时用户核对公钥 SHA-256，之后固定该发布者。描述文件本身不能证明发布者可信，必须从可信渠道核对指纹。
+
+新版社区客户端会为 `Jevil961/arcshelf-extensions` 选择社区描述文件；较早社区客户端可手动填写其完整地址。自建仓库继续使用自己的描述地址，作者签名不依赖官方宿主证书。
 
 ## 签名索引
 
