@@ -15,7 +15,7 @@ JSON 使用同一个命令，将 `--kind apk` 换为 `--kind json`，不需要 `
 
 ```text
 python -m pip install -r requirements-tools.txt
-gradlew.bat -p plugins :plugin:assembleDebug --console=plain
+gradlew.bat -p plugins :plugin:lint :plugin:testDebugUnitTest :plugin:assembleDebug --console=plain
 ```
 
 实现与实测完成后，Windows 使用生成的 `build.ps1`（PowerShell 7），默认在用户目录建立**该插件独有**的作者签名；也可传自己的 `-Keystore`、`-CredentialFile`、`-Alias`。脚本的凭据采用 Windows DPAPI，不可跨账户直接复用。非 Windows 可用 Gradle／zipalign／apksigner 与自己的安全签名管理；不能把 Windows DPAPI 流程说成跨平台通用。

@@ -69,7 +69,7 @@ public final class ReadingToolsService extends FeaturePluginService {
                 long paragraphs=Pattern.compile("\\n\\s*\\n").splitAsStream(text.trim()).count();
                 result.put("title", "文字统计").put("items", new JSONArray()
                     .put("字符（含空白）  "+count).put("汉字  "+chinese)
-                    .put("段落  "+paragraphs).put("行数  "+text.lines().count())
+                    .put("段落  "+paragraphs).put("行数  "+countLines(text))
                     .put("阅读时间约  "+Math.max(1,(int)Math.ceil(count/400.0))+" 分钟（按每分钟 400 字估算）")); break;
             case "text.clean":
                 String cleaned=text.replace("\r\n","\n").replace('\r','\n').replace('\u00a0',' ')
@@ -106,6 +106,22 @@ public final class ReadingToolsService extends FeaturePluginService {
             default: throw new IllegalArgumentException("没有此功能，请更新插件");
         }
         progress.checkCancelled();return result;
+    }
+    static int countLines(String text) {
+        int count = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c == '\n') count++;
+            else if (c == '\r') {
+                count++;
+                if (i + 1 < text.length() && text.charAt(i + 1) == '\n') i++;
+            }
+        }
+        if (!text.isEmpty()) {
+            char last = text.charAt(text.length() - 1);
+            if (last != '\n' && last != '\r') count++;
+        }
+        return count;
     }
     private byte[] readFile(JSONObject context,Progress progress)throws Exception {
         JSONObject file=context.optJSONObject("file");if(file==null)throw new IllegalArgumentException("请先选择文件");

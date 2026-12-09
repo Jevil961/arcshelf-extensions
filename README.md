@@ -104,4 +104,4 @@ ArcShelf 3.0.7+81 起无需向本仓库投稿或等待上架审核。作者维�
 
 ## 功能 APK
 
-`plugins/reading-tools` 提供可独立安装的阅读工具样板：摘录笔记、文字统计、清理、替换、目录提取、逐行去重、Markdown / EPUB 导出、系统朗读、TXT 提取、文件校验和图片信息。无需网络和书源，要求 ArcShelf build 103。接口与发布见 [功能扩展 API 1](docs/feature-plugins.md)。
+`plugins/reading-tools` 提供可独立安装的阅读工具：摘录笔记、文字统计、清理、替换、目录提取、逐行去重、Markdown / EPUB 导出、系统朗读、TXT 提取、文件校验和图片信息。当前版本 1.0.3，无需网络和书源，要求 ArcShelf build 103。安装后从 **插件 → 功能插件** 启用并打开。接口与发布见 [功能扩展 API 1](docs/feature-plugins.md)。

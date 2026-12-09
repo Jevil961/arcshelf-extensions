@@ -31,6 +31,15 @@ public class ReadingToolsTest {
     @Test public void statisticsCountCodepoints()throws Exception {
         assertTrue(run("text.statistics","甲🙂",new JSONObject()).getJSONArray("items").getString(0).endsWith("2"));
     }
+    @Test public void lineCountsPreserveCrLfAndTrailingBreakSemantics()throws Exception {
+        assertEquals(0,ReadingToolsService.countLines(""));
+        assertEquals(1,ReadingToolsService.countLines("甲🙂"));
+        assertEquals(1,ReadingToolsService.countLines("\n"));
+        assertEquals(1,ReadingToolsService.countLines("甲\r\n"));
+        assertEquals(2,ReadingToolsService.countLines("甲\r\n\r\n"));
+        assertEquals(4,ReadingToolsService.countLines("甲\r乙\n丙\r\n丁"));
+        assertEquals("行数  4",run("text.statistics","甲\r乙\n丙\r\n丁",new JSONObject()).getJSONArray("items").getString(3));
+    }
     @Test public void notesEffectContainsExactText()throws Exception {
         assertEquals("我的笔记🙂",run("note.capture","我的笔记🙂",new JSONObject()).getJSONObject("note").getString("text"));
     }
