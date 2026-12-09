@@ -13,7 +13,7 @@ import sys
 from urllib.parse import quote, urlsplit
 from xml.sax.saxutils import escape
 
-SDK_COMMIT = '330378eb4598c5a405d19d2e2dbce48119c16714'
+SDK_COMMIT = '70e00f6dfb3072f2c37fb6260c2546d9b74b320d'
 SDK_REMOTE = 'https://github.com/Jevil961/arcshelf-extensions'
 TOOLS = ('plugin_repository_tool.py', 'repository_validation.py',
          'market_manifest_tool.py', 'windows_dpapi.py')

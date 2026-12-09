@@ -18,12 +18,19 @@ def create(target: Path, package: str, name: str, sdk: Path) -> None:
     java = sdk / 'plugins/sdk/src/main/java'
     if not (java / 'com/arcshelf/plugin/sdk/FeaturePluginService.java').is_file():
         raise ValueError('This checkout does not contain Feature API 1')
+    if not (sdk / 'LICENSE').is_file():
+        raise ValueError('The SDK license is required')
     target.mkdir(parents=True)
     for wrapper in ('gradlew', 'gradlew.bat', 'gradle/wrapper/gradle-wrapper.jar', 'gradle/wrapper/gradle-wrapper.properties'):
         source = sdk / wrapper
         (target / wrapper).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target / wrapper)
     shutil.copytree(java, target / 'sdk/src/main/java')
+    shutil.copyfile(sdk / 'LICENSE', target / 'sdk/LICENSE')
+    sdk_assets = target / 'sdk/src/main/assets'
+    sdk_assets.mkdir(parents=True)
+    shutil.copyfile(sdk / 'LICENSE', sdk_assets / 'arcshelf-sdk-license.txt')
+    (target / 'gradlew').chmod(0o755)
     (target / 'sdk/src/main/AndroidManifest.xml').write_text('<manifest/>\n', encoding='utf-8')
     (target / 'sdk/build.gradle.kts').write_text('plugins { id("com.android.library") }\nandroid { namespace = "com.arcshelf.plugin.sdk"; compileSdk = 36; defaultConfig { minSdk = 24 }; compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }\n', encoding='utf-8')
     (target / 'settings.gradle.kts').write_text('pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }\ndependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }\nrootProject.name = "ReadingFeature"\ninclude(":sdk", ":plugin")\n', encoding='utf-8')

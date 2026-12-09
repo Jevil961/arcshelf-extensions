@@ -1,5 +1,4 @@
 """Source classifications must survive repository validation without broadening API 1."""
-import copy
 import unittest
 from test_repository import descriptor
 from repository_validation import validate_descriptor

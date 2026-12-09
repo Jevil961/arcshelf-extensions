@@ -20,6 +20,8 @@ class FeatureAuthorTools(unittest.TestCase):
             self.assertEqual(desc['kind'], 'feature')
             self.assertEqual(desc['actions'][0]['id'], 'text.trim')
             self.assertTrue((target / 'gradle/wrapper/gradle-wrapper.jar').is_file())
+            self.assertEqual((target / 'sdk/LICENSE').read_bytes(), (ROOT / 'LICENSE').read_bytes())
+            self.assertEqual((target / 'sdk/src/main/assets/arcshelf-sdk-license.txt').read_bytes(), (ROOT / 'LICENSE').read_bytes())
             self.assertFalse(any(target.rglob('*.jks')))
             self.assertFalse(any(target.rglob('arcshelf-plugin.json')))
             self.assertRaises(ValueError, create, target, 'org.example.readingtools', 'My Tool', ROOT)
