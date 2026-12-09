@@ -123,6 +123,8 @@ def main() -> None:
     for path in files:
         check_file(path)
     validate_market_manifest(load_json(ROOT / 'arcshelf-plugin.json'), 'Jevil961/arcshelf-extensions')
+    if (ROOT / 'arcshelf-plugin.v2.json').exists():
+        validate_market_manifest(load_json(ROOT / 'arcshelf-plugin.v2.json'), 'Jevil961/arcshelf-extensions')
     wrapper = (ROOT / "gradle/wrapper/gradle-wrapper.properties").read_text("utf-8")
     if not re.search(r"(?m)^distributionSha256Sum=[0-9a-f]{64}$", wrapper):
         raise ValueError("Gradle distribution checksum missing")
