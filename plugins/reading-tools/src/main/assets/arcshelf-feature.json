@@ -1,0 +1,236 @@
+{
+  "api_version": 1,
+  "kind": "feature",
+  "package_name": "com.arcshelf.extension.readingtools",
+  "service": "com.arcshelf.extension.readingtools.ReadingToolsService",
+  "name": "阅读工具",
+  "author": "ArcShelf",
+  "description": "独立 APK 阅读工具，无书源、无需网络。提供摘录笔记、文字处理、导出与系统朗读。",
+  "license": "MIT",
+  "min_host_build": 103,
+  "actions": [
+    {
+      "id": "note.capture",
+      "title": "摘录笔记",
+      "description": "保存你提供的文字，卸载插件后笔记仍保留。",
+      "category": "notes",
+      "contexts": [
+        "global",
+        "reader",
+        "selection",
+        "work"
+      ],
+      "permissions": [
+        "selection.read",
+        "work.read",
+        "notes.write"
+      ],
+      "fields": [],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "text.statistics",
+      "title": "文字统计",
+      "description": "统计字符、汉字、行数、段落与估算阅读时间。",
+      "category": "text",
+      "contexts": [
+        "global",
+        "reader",
+        "selection",
+        "work"
+      ],
+      "permissions": [
+        "selection.read"
+      ],
+      "fields": [],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "text.clean",
+      "title": "清理文字",
+      "description": "整理空行和行尾空白，只生成结果，不改动原书。",
+      "category": "text",
+      "contexts": [
+        "global",
+        "reader",
+        "selection",
+        "work"
+      ],
+      "permissions": [
+        "selection.read"
+      ],
+      "fields": [],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "text.replace",
+      "title": "查找替换",
+      "description": "按原文替换，不执行正则或脚本。",
+      "category": "text",
+      "contexts": [
+        "global",
+        "reader",
+        "selection",
+        "work"
+      ],
+      "permissions": [
+        "selection.read"
+      ],
+      "fields": [
+        {
+          "id": "find",
+          "label": "查找文字",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "replacement",
+          "label": "替换为",
+          "type": "text"
+        }
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "text.outline",
+      "title": "提取目录",
+      "description": "识别章回、序章、番外和 Markdown 标题。",
+      "category": "text",
+      "contexts": [
+        "global",
+        "reader",
+        "selection",
+        "work"
+      ],
+      "permissions": [
+        "selection.read"
+      ],
+      "fields": [],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "convert.markdown",
+      "title": "导出 Markdown",
+      "description": "将当前片段保存为 Markdown 文件。",
+      "category": "convert",
+      "contexts": [
+        "global",
+        "reader",
+        "selection",
+        "work"
+      ],
+      "permissions": [
+        "selection.read",
+        "work.read"
+      ],
+      "fields": [],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "convert.epub",
+      "title": "导出 EPUB",
+      "description": "将当前片段生成为可本地导入的 EPUB 3 文件。",
+      "category": "convert",
+      "contexts": [
+        "global",
+        "reader",
+        "selection",
+        "work"
+      ],
+      "permissions": [
+        "selection.read",
+        "work.read"
+      ],
+      "fields": [],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "speech.read",
+      "title": "系统朗读",
+      "description": "使用 Android 语音引擎朗读片段，支持取消。",
+      "category": "speech",
+      "contexts": [
+        "global",
+        "reader",
+        "selection",
+        "work"
+      ],
+      "permissions": [
+        "selection.read"
+      ],
+      "fields": [],
+      "timeout_seconds": 300
+    },
+    {
+      "id": "text.deduplicate",
+      "title": "逐行去重",
+      "description": "保留每行首次出现的位置，不改变原书。",
+      "category": "text",
+      "permissions": [
+        "selection.read"
+      ],
+      "fields": [],
+      "contexts": [
+        "global",
+        "reader"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "file.text",
+      "title": "提取 TXT 文字",
+      "description": "读取本次选择的小文件，支持 UTF-8 和 GB18030。",
+      "category": "files",
+      "permissions": [
+        "files.read"
+      ],
+      "fields": [
+        {
+          "id": "encoding",
+          "label": "文字编码",
+          "type": "enum",
+          "options": [
+            "UTF-8",
+            "GB18030"
+          ]
+        }
+      ],
+      "contexts": [
+        "global",
+        "reader"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "file.sha256",
+      "title": "文件校验",
+      "description": "计算本次所选文件的 SHA-256。",
+      "category": "files",
+      "permissions": [
+        "files.read"
+      ],
+      "fields": [],
+      "contexts": [
+        "global",
+        "reader"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "image.info",
+      "title": "图片信息",
+      "description": "读取图片的编码尺寸与格式，不解码完整位图。",
+      "category": "files",
+      "permissions": [
+        "files.read"
+      ],
+      "fields": [],
+      "contexts": [
+        "global",
+        "reader"
+      ],
+      "timeout_seconds": 60
+    }
+  ],
+  "icon": "assets/arcshelf-plugin-icon.png"
+}

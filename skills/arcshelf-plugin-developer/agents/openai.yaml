@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArcShelf 插件开发"
+  short_description: "用 AI 完成来源 APK、JSON、功能工具与界面 ZIP，真实联调、自签名和独立发布"
+  default_prompt: "请使用 $arcshelf-plugin-developer 根据我的目标选择来源、功能或界面接口，完成真实实现、宿主验证、打包，以及我已授权的 GitHub 发布。"

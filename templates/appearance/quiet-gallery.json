@@ -1,0 +1,144 @@
+{
+  "arcshelf_theme": 1,
+  "id": "quiet-gallery",
+  "name": "留白画廊",
+  "author": "ArcShelf Examples",
+  "license": "MIT",
+  "description": "以大字、封面画廊和留白组织内容。保留悬浮导航，首页搜索优先，详情封面居中。",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "min_host_build": 85,
+  "light": {
+    "seed": "#7B668C",
+    "background": "#FAF7FC",
+    "surface": "#FFFFFF",
+    "text": "#302938"
+  },
+  "dark": {
+    "seed": "#CEBCE1",
+    "background": "#1B1720",
+    "surface": "#292231",
+    "text": "#F1E9F7"
+  },
+  "reader": {
+    "light": {
+      "background": "#F6F0DF",
+      "text": "#3D3A2C",
+      "title": "#25281F",
+      "secondary": "#6B6654"
+    },
+    "dark": {
+      "background": "#171C17",
+      "text": "#D8DECF",
+      "title": "#EAF0E0",
+      "secondary": "#ADB79F"
+    }
+  },
+  "ui": {
+    "navigation": "floating",
+    "navigation_order": [
+      "local",
+      "shelf",
+      "discover",
+      "plugins",
+      "settings"
+    ],
+    "radius": 28,
+    "spacing": 20,
+    "text_scale": 1,
+    "collection_view": "grid",
+    "columns": 2,
+    "cover_ratio": 0.75,
+    "discovery_hero": "compact",
+    "home": {
+      "type": "column",
+      "children": [
+        {
+          "type": "text",
+          "text": "故事，慢慢读",
+          "size": 38,
+          "weight": "bold",
+          "tone": "surface"
+        },
+        {
+          "type": "text",
+          "text": "留一点时间，给喜欢的世界",
+          "size": 14,
+          "weight": "regular",
+          "tone": "muted"
+        },
+        {
+          "type": "slot",
+          "name": "search"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "slot",
+              "name": "summary"
+            },
+            {
+              "type": "slot",
+              "name": "import"
+            }
+          ],
+          "gap": 12
+        },
+        {
+          "type": "slot",
+          "name": "filters"
+        },
+        {
+          "type": "slot",
+          "name": "continue"
+        },
+        {
+          "type": "slot",
+          "name": "books"
+        }
+      ],
+      "gap": 22,
+      "padding": 24
+    },
+    "detail": {
+      "type": "column",
+      "children": [
+        {
+          "type": "slot",
+          "name": "poster"
+        },
+        {
+          "type": "card",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "slot",
+                "name": "title"
+              },
+              {
+                "type": "slot",
+                "name": "routes"
+              }
+            ],
+            "gap": 18
+          },
+          "padding": 22,
+          "radius": 28,
+          "tone": "accent"
+        },
+        {
+          "type": "slot",
+          "name": "description"
+        },
+        {
+          "type": "slot",
+          "name": "chapters"
+        }
+      ],
+      "gap": 24,
+      "padding": 24
+    }
+  }
+}

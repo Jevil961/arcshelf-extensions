@@ -3,9 +3,9 @@
   "package_name": "com.arcshelf.extension.baozi",
   "name": "包子漫画",
   "author": "ArcShelf",
-  "description": "独立 APK 漫画插件。支持搜索、分页发现、完整目录和漫画阅读。",
+  "description": "支持题材、地区、连载状态组合筛选与分页浏览，以及搜索、完整目录和漫画阅读。",
   "service": "com.arcshelf.extension.baozi.BaoziService",
-  "min_host_build": 66,
+  "min_host_build": 106,
   "sources": [
     {
       "id": "baozi",
@@ -27,11 +27,12 @@
         "work",
         "chapter"
       ],
-      "discover_views": [
-        "updates",
-        "popular",
-        "all"
-      ]
+      "discover_views": ["all"],
+      "filter_options": {
+        "genre": ["恋爱", "纯爱", "古风", "异能", "悬疑", "剧情", "科幻", "奇幻", "玄幻", "穿越", "冒险", "推理", "武侠", "格斗", "战争", "热血", "搞笑", "大女主", "都市", "总裁", "后宫", "日常", "韩漫", "少年", "其它"],
+        "status": ["连载中", "已完结"],
+        "region": ["国漫", "日本", "韩国", "欧美"]
+      }
     }
   ],
   "icon": "assets/arcshelf-plugin-icon.png"

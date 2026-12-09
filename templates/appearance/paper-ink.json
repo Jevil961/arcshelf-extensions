@@ -1,0 +1,174 @@
+{
+  "arcshelf_theme": 1,
+  "id": "paper-ink",
+  "name": "纸墨书房",
+  "author": "ArcShelf Examples",
+  "license": "MIT",
+  "description": "书房式列表与清晰的底部导航。首页以继续阅读为中心，详情采用封面与信息并排的排版。",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "min_host_build": 85,
+  "light": {
+    "seed": "#596847",
+    "background": "#F6F3E9",
+    "surface": "#FFFCF4",
+    "text": "#292F25"
+  },
+  "dark": {
+    "seed": "#B5C29A",
+    "background": "#171C17",
+    "surface": "#232C22",
+    "text": "#E7EBDD"
+  },
+  "reader": {
+    "light": {
+      "background": "#F6F0DF",
+      "text": "#3D3A2C",
+      "title": "#25281F",
+      "secondary": "#6B6654"
+    },
+    "dark": {
+      "background": "#171C17",
+      "text": "#D8DECF",
+      "title": "#EAF0E0",
+      "secondary": "#ADB79F"
+    }
+  },
+  "ui": {
+    "navigation": "bar",
+    "navigation_order": [
+      "local",
+      "shelf",
+      "discover",
+      "plugins",
+      "settings"
+    ],
+    "radius": 12,
+    "spacing": 16,
+    "text_scale": 1.05,
+    "collection_view": "list",
+    "columns": 3,
+    "cover_ratio": 0.7,
+    "discovery_hero": "none",
+    "home": {
+      "type": "column",
+      "children": [
+        {
+          "type": "text",
+          "text": "MY READING SPACE",
+          "size": 11,
+          "weight": "medium",
+          "tone": "muted"
+        },
+        {
+          "type": "text",
+          "text": "一页之间",
+          "size": 38,
+          "weight": "bold",
+          "tone": "surface"
+        },
+        {
+          "type": "slot",
+          "name": "summary"
+        },
+        {
+          "type": "card",
+          "child": {
+            "type": "column",
+            "children": [
+              {
+                "type": "slot",
+                "name": "continue"
+              },
+              {
+                "type": "row",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "把喜欢的故事带在身边",
+                    "size": 16,
+                    "weight": "medium",
+                    "tone": "surface"
+                  },
+                  {
+                    "type": "slot",
+                    "name": "import"
+                  }
+                ],
+                "gap": 12
+              }
+            ],
+            "gap": 10
+          },
+          "padding": 18,
+          "radius": 12
+        },
+        {
+          "type": "slot",
+          "name": "search"
+        },
+        {
+          "type": "slot",
+          "name": "filters"
+        },
+        {
+          "type": "text",
+          "text": "书房里的故事",
+          "size": 22,
+          "weight": "bold",
+          "tone": "surface"
+        },
+        {
+          "type": "slot",
+          "name": "books"
+        }
+      ],
+      "gap": 16,
+      "padding": 20
+    },
+    "detail": {
+      "type": "column",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "slot",
+              "name": "poster"
+            },
+            {
+              "type": "column",
+              "children": [
+                {
+                  "type": "slot",
+                  "name": "title"
+                },
+                {
+                  "type": "slot",
+                  "name": "routes"
+                }
+              ],
+              "gap": 20
+            }
+          ],
+          "gap": 22
+        },
+        {
+          "type": "card",
+          "child": {
+            "type": "slot",
+            "name": "description"
+          },
+          "padding": 20,
+          "radius": 12
+        },
+        {
+          "type": "slot",
+          "name": "chapters"
+        }
+      ],
+      "gap": 24,
+      "padding": 20
+    }
+  }
+}

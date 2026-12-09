@@ -42,7 +42,7 @@ def validate_descriptor(value: Any) -> dict:
         if not isinstance(source, dict):
             raise ValueError("来源声明无效")
         sid, hosts, caps = source.get("id", ""), source.get("allowed_hosts"), source.get("capabilities")
-        if (set(source) - {"id", "name", "content_type", "base_url", "referer", "allowed_hosts", "capabilities", "discover_views"} or
+        if (set(source) - {"id", "name", "content_type", "base_url", "referer", "allowed_hosts", "capabilities", "discover_views", "filter_options"} or
                 not isinstance(sid, str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,31}", sid) or sid in seen or
                 source.get("content_type") not in {"comic", "novel"} or not isinstance(source.get("name"), str) or not 1 <= len(source["name"].strip()) <= 80 or
                 not isinstance(hosts, list) or not 1 <= len(hosts) <= 32 or not all(isinstance(h, str) and public_host(h) for h in hosts) or
@@ -63,6 +63,16 @@ def validate_descriptor(value: Any) -> dict:
         views = source.get("discover_views")
         if not isinstance(views, list) or len(views) > 16 or not all(isinstance(v, str) and re.fullmatch(r"[a-z0-9_-]{1,32}", v) for v in views):
             raise ValueError("插件发现页声明无效")
+        filters = source.get("filter_options")
+        if filters is not None:
+            if (not isinstance(filters, dict) or set(filters) - {"genre", "status", "region", "sort"}
+                    or (filters and "discover" not in caps)):
+                raise ValueError("插件分类筛选声明无效")
+            for options in filters.values():
+                if (not isinstance(options, list) or len(options) > 256
+                        or any(not isinstance(v, str) or not v.strip() or len(v) > 64 for v in options)
+                        or len(set(options)) != len(options)):
+                    raise ValueError("插件分类选项无效")
     # The metadata document itself never transports executable rules or secrets.
     if "icon" in value and value["icon"] != ICON_PATH:
         raise ValueError("插件图标必须使用约定的 APK 资源路径")

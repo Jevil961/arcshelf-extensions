@@ -62,3 +62,4 @@ if __name__=='__main__':
     render('baozi','#ff984f','#e75635','#ffe6a0','steam')
     render('kuwo','#8675ec','#5842b7','#ffe29a','star')
     render('biquge','#4fa98f','#217961','#d4f1aa','pen')
+    render('reading-tools','#5262cc','#856dd7','#ffe3a2','pen')

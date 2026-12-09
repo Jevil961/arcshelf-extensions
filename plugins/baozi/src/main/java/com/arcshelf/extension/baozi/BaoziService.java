@@ -19,12 +19,27 @@ public final class BaoziService extends WebSourceService {
                 if (args.optInt("page", 1) > 1) return new JSONArray();
                 return cards(document(BASE + "/search?q=" + encode(args.getString("query"))));
             case "discover":
-                int page = Math.max(1, args.optInt("page", 1));
-                return cards(document(BASE + "/classify?type=all&region=all&state=all&filter=*&page=" + page));
+                return cards(document(BASE + discoveryPath(args)));
             case "work": return detail(safeId(args.getString("work_id")));
             case "chapter": return chapter(safeId(args.getString("chapter_id")));
             default: throw new IllegalArgumentException("不支持的操作");
         }
+    }
+    static String discoveryPath(JSONObject args) {
+        String view = args.optString("view", "all");
+        if (!view.equals("all")) throw new IllegalArgumentException("此来源只提供分类书库");
+        String type = option(args.isNull("genre") ? "" : args.optString("genre"),
+            new String[]{"恋爱", "纯爱", "古风", "异能", "悬疑", "剧情", "科幻", "奇幻", "玄幻", "穿越", "冒险", "推理", "武侠", "格斗", "战争", "热血", "搞笑", "大女主", "都市", "总裁", "后宫", "日常", "韩漫", "少年", "其它"},
+            new String[]{"lianai", "chunai", "gufeng", "yineng", "xuanyi", "juqing", "kehuan", "qihuan", "xuanhuan", "chuanyue", "mouxian", "tuili", "wuxia", "gedou", "zhanzheng", "rexie", "gaoxiao", "danuzhu", "dushi", "zongcai", "hougong", "richang", "hanman", "shaonian", "qita"});
+        String region = option(args.isNull("region") ? "" : args.optString("region"), new String[]{"国漫", "日本", "韩国", "欧美"}, new String[]{"cn", "jp", "kr", "en"});
+        String state = option(args.isNull("status") ? "" : args.optString("status"), new String[]{"连载中", "已完结"}, new String[]{"serial", "pub"});
+        int page = Math.max(1, args.optInt("page", 1));
+        return "/classify?type=" + type + "&region=" + region + "&state=" + state + "&filter=*&page=" + page;
+    }
+    private static String option(String value, String[] labels, String[] values) {
+        if (value.isEmpty() || value.equals("全部")) return "all";
+        for (int i = 0; i < labels.length; i++) if (value.equals(labels[i])) return values[i];
+        throw new IllegalArgumentException("此来源不支持所选分类，请重新选择");
     }
     private JSONArray cards(Document doc) throws Exception {
         JSONArray rows = new JSONArray(); Set<String> seen = new HashSet<>();
@@ -34,8 +49,19 @@ public final class BaoziService extends WebSourceService {
             String id = m.group(1); if (!seen.add(id)) continue;
             String title = e.attr("title"); if (title.isEmpty()) title = e.attr("aria-label");
             if (title.isEmpty()) title = e.text(); if (title.isEmpty()) title = id;
-            rows.put(work(id, title, cover(id)));
+            JSONObject row = work(id, title, cover(id));
+            Element card = e.closest(".comics-card");
+            if (card != null) {
+                Element author = card.selectFirst("small.tags");
+                row.put("author", author == null ? "" : author.text());
+                JSONArray tags = new JSONArray();
+                for (Element tag : card.select(".tabs .tab")) if (!tag.text().isEmpty()) tags.put(tag.text());
+                row.put("tags", tags);
+            }
+            rows.put(row);
         }
+        if (rows.length() == 0 && !doc.select(".comics-card").isEmpty())
+            throw new IllegalStateException("源站列表格式已变化，请更新插件");
         return rows;
     }
     private JSONObject detail(String id) throws Exception {

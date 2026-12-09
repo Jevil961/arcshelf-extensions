@@ -46,6 +46,16 @@ class MarketplaceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_market_manifest(data, 'example/reader')
 
+    def test_platform_metadata_cannot_advertise_apk_for_iphone(self):
+        data=entry();p=data['plugins'][0]
+        p.update(kind='apk',package_name='com.example.reader',repository_url='https://raw.githubusercontent.com/example/reader/main/repository.json',platforms=['android'])
+        validate_market_manifest(data,'example/reader')
+        for platforms in (['ios'],['android','ios'],[],['android','android']):
+            p['platforms']=platforms
+            with self.assertRaises(ValueError):validate_market_manifest(data,'example/reader')
+        p.update(kind='json',platforms=['ios'])
+        validate_market_manifest(data,'example/reader')
+
     def test_no_author_identity_by_redirecting_paths(self):
         self.assertFalse(owns_url('example/reader', 'https://raw.githubusercontent.com/example/reader/../other/a.json'))
         self.assertFalse(owns_url('example/reader', 'https://raw.githubusercontent.com/example/reader/main/%2e%2e/a.json'))

@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
+    <application android:icon="@drawable/plugin_icon" android:label="ArcShelf · 阅读工具" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <provider android:name="com.arcshelf.plugin.sdk.FeaturePluginProvider" android:authorities="${applicationId}.arcshelf.feature" android:exported="true" />
+        <activity android:name="com.arcshelf.plugin.sdk.PluginEntryActivity" android:exported="true" android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter><action android:name="com.arcshelf.plugin.ACTIVATE_V1" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+        </activity>
+        <service android:name=".ReadingToolsService" android:exported="true">
+            <intent-filter><action android:name="com.arcshelf.plugin.FEATURE_V1" /></intent-filter>
+        </service>
+    </application>
+</manifest>

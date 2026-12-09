@@ -51,3 +51,7 @@ APP 下载后先核对字节数和散列，再显示来源选择。无法兼容�
 GitHub 网络失败会明确提示，可显示已缓存的资料；安装仍重新读取并验证文件。发现列表分页、缓存和有界并发，不需要用户登录或为 APP 配置 GitHub token。
 
 参考：[GitHub 仓库搜索接口](https://docs.github.com/en/rest/search/search#search-repositories)、[Magpie 插件发现](https://usemagpie.ai/docs/zh/plugins#发布与上架)。
+
+## 界面主题与 v2 市场
+
+界面主题使用独立 `arcshelf-plugin.v2.json`，类别 `appearance`，最低宿主 3.2.0+85。新宿主优先读取 v2，文件不存在时再读取 v1。多类型仓库请在 v2 同时列出仍对新宿主提供的来源插件；旧客户端继续读取原 v1 文件。不要把主题条目放进 v1，以免破坏旧客户端发现。完整的原生布局树、模板和发布命令见 [界面主题开发](appearance.md)。
